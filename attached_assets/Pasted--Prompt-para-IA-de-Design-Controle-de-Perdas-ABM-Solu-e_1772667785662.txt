@@ -1,0 +1,455 @@
+# Prompt para IA de Design — Controle de Perdas (ABM Soluções)
+
+---
+
+## CONTEXTO DO PRODUTO
+
+Crie o wireframe completo de um **SaaS B2B de Controle de Perdas** chamado **Loss Control**, desenvolvido pela ABM Soluções e Tecnologia. O produto roda em **duas plataformas**: Web (dashboard gerencial) e App Mobile (iOS/Android). O público-alvo são empresas do setor alimentício (supermercados, padarias, restaurantes) que precisam registrar, monitorar e reduzir perdas operacionais de produtos.
+
+---
+
+## ESTILO VISUAL
+
+- Wireframe de **média fidelidade** (mid-fi), com estrutura clara de layout, hierarquia visual e indicação de componentes
+- Paleta neutra (tons de cinza, branco, com azul como cor de destaque para ações primárias)
+- Tipografia sem serifa, limpa e legível
+- UI moderna, limpa e funcional — estilo SaaS enterprise
+- App Mobile: design baseado em Material Design 3 (Android) / iOS HIG, com foco em usabilidade com uma mão
+- Web: layout com sidebar fixa à esquerda, header fixo no topo, conteúdo central responsivo
+
+---
+
+## PERFIS DE USUÁRIO (impactam navegação e menus)
+
+| Perfil | Acesso |
+|---|---|
+| **Operador** | Registra perdas. Vê apenas os próprios registros. Sem relatórios. |
+| **Gerente** | Vê todos os registros da equipe. Acessa relatórios. Configura categorias e metas. |
+| **Admin da Empresa** | Acesso total. Gerencia usuários, plano e faturamento. |
+| **Super Admin (ABM)** | Painel separado. Gerencia todas as empresas clientes. |
+
+---
+
+## TELAS — APP MOBILE
+
+### 1. Autenticação
+
+**Splash Screen**
+- Logo centralizado com animação sutil
+- Fundo na cor primária do produto
+- Sem interação — redireciona automaticamente
+
+**Onboarding (3 slides)**
+- Slide 1: Ícone de câmera + "Registre perdas em segundos com uma foto"
+- Slide 2: Ícone de gráfico + "Acompanhe relatórios em tempo real"
+- Slide 3: Ícone de meta + "Defina metas e receba alertas automáticos"
+- Indicadores de progresso (dots), botão "Começar" no último slide
+
+**Login**
+- Campo: E-mail
+- Campo: Senha (com toggle mostrar/ocultar)
+- Link: "Esqueci minha senha"
+- Link: "Entrar com código da empresa"
+- Botão primário: "Entrar"
+
+**Recuperar Senha**
+- Campo: E-mail
+- Botão: "Enviar link de recuperação"
+- Tela de confirmação: ícone de envelope + "Verifique seu e-mail"
+
+**Criar Conta (via convite)**
+- E-mail pré-preenchido (não editável)
+- Campo: Nome completo
+- Campo: Senha
+- Campo: Confirmar senha
+- Checkbox: Aceitar termos de uso
+- Botão: "Criar conta"
+
+---
+
+### 2. Fluxo Principal — Registrar Perda (FLUXO CRÍTICO)
+
+> Este é o fluxo mais importante do app. Priorize velocidade e mínimo de etapas.
+
+**Home / Feed**
+- Header: avatar do usuário (esquerda) + logo central + sino de notificações (direita)
+- Card de resumo do dia: "Suas perdas hoje: X registros | R$ X,XX"
+- Lista: últimos 5 registros com miniatura de foto, categoria, valor e horário
+- Link "Ver todos" abaixo da lista
+- FAB (botão flutuante) "+" centralizado na parte inferior — destaque máximo
+
+**Bottom Sheet — Seleção de Origem da Foto**
+- Aparece ao tocar no FAB
+- Opção 1: ícone de câmera + "Tirar foto agora"
+- Opção 2: ícone de galeria + "Escolher da galeria"
+- Botão "Cancelar" no rodapé
+
+**Câmera**
+- Câmera nativa com enquadramento guiado (overlay retangular centralizado)
+- Botão de captura (círculo grande, centralizado na parte inferior)
+- Botão "Voltar" no topo esquerdo
+
+**Prévia da Foto**
+- Foto em tela cheia
+- Botão: "Usar essa foto" (primário, parte inferior)
+- Botão: "Tirar novamente" (secundário, acima do primário)
+
+**Formulário — Passo 1 de 3**
+- Indicador de progresso: "1/3" ou barra no topo
+- Foto registrada em miniatura no topo (não editável aqui)
+- Select com ícones: Categoria do produto (ex: Hortifrúti 🥦, Carnes 🥩, Laticínios 🧀, Padaria 🍞, Bebidas 🧃)
+- Select: Motivo da perda (Vencimento, Avaria/Queda, Furto, Erro no preparo, etc.)
+- Select: Setor/Área (Açougue, Padaria, Horti, Frios, Estoque, Cozinha)
+- Botão: "Próximo"
+
+**Formulário — Passo 2 de 3**
+- Campo numérico: Quantidade
+- Select de unidade: kg / un / L / cx
+- Campo opcional: Valor unitário (R$)
+- Campo: Data/Hora (padrão: agora, editável via date picker)
+- Botão: "Próximo"
+
+**Formulário — Passo 3 de 3**
+- Textarea opcional: "Observações adicionais"
+- Card destacado: "Valor estimado da perda: R$ X,XX" (calculado automaticamente)
+- Botão: "Revisar registro"
+
+**Tela de Revisão**
+- Foto em destaque no topo
+- Lista de todos os campos preenchidos em formato de sumário
+- Botão: "Editar" (secundário)
+- Botão: "Confirmar Registro" (primário, verde)
+
+**Tela de Sucesso**
+- Ícone de check animado (verde, grande, centralizado)
+- Texto: "Perda registrada com sucesso!"
+- Botão: "Registrar outra perda"
+- Botão: "Voltar para Home" (secundário)
+
+**Tela de Erro — Sem Internet**
+- Ícone de wifi desconectado
+- Texto: "Sem conexão com a internet"
+- Descrição: "Seu registro foi salvo localmente e será enviado assim que a conexão for restaurada."
+- Botão: "Voltar para Home"
+
+---
+
+### 3. Histórico
+
+**Histórico Completo**
+- Barra de busca por texto no topo
+- Filtros horizontais em chips: Período | Categoria | Motivo
+- Lista paginada: cada item tem miniatura de foto, categoria, motivo, quantidade, valor e data
+- Pull to refresh
+
+**Detalhe do Registro**
+- Foto em destaque (tela cheia com scroll para baixo)
+- Todos os campos em formato label/valor
+- Data/hora e nome do operador
+- Botão "Editar" (apenas dentro da janela de tempo permitida)
+
+---
+
+### 4. Notificações
+
+**Central de Notificações**
+- Lista agrupada por data ("Hoje", "Ontem", "Esta semana")
+- Cada item: ícone colorido por tipo, título da notificação, horário
+- Tipos: alerta de meta (amarelo), aviso do gestor (azul), update do sistema (cinza)
+- Estado vazio: ícone de sino + "Nenhuma notificação por enquanto"
+
+---
+
+### 5. Perfil e Configurações
+
+**Perfil do Usuário**
+- Avatar circular no topo (com opção de editar)
+- Nome, cargo e nome da empresa
+- Opções em lista: "Editar dados pessoais", "Trocar senha", "Sair da conta"
+
+**Configurações do App**
+- Seção Notificações: toggles por tipo (metas, avisos, sistema)
+- Seção Aparência: seletor Claro / Escuro / Sistema
+- Seção Idioma: seletor (PT-BR, EN)
+- Seção Sobre: versão do app, termos de uso, política de privacidade
+
+---
+
+## TELAS — PLATAFORMA WEB
+
+> Layout padrão: Sidebar fixa à esquerda (240px) + Header fixo no topo + Área de conteúdo central
+
+### Header (global)
+- Logo à esquerda
+- Nome da empresa no centro
+- Ícone de notificações (com badge de contagem)
+- Avatar + nome do usuário à direita (dropdown: perfil, configurações, sair)
+- Badge do plano ativo (ex: "Plano Web+App")
+
+### Sidebar (global)
+- Links de navegação com ícones: Dashboard, Perdas, Relatórios, Configurações, Usuários, Assinatura
+- Indicador visual na rota ativa
+- Rodapé da sidebar: versão + link de suporte
+
+---
+
+### Autenticação Web
+
+**Landing Page / Marketing**
+- Hero section: headline impactante + CTA "Começar grátis"
+- Seção de funcionalidades (3 colunas com ícones)
+- Seção de planos (2 cards: Web vs Web+App)
+- Depoimentos
+- Footer com links
+
+**Cadastro — 3 passos em stepper**
+- Passo 1 — Dados da empresa: razão social, CNPJ, segmento, tamanho (nº de funcionários)
+- Passo 2 — Dados do Admin: nome, e-mail, senha, telefone
+- Passo 3 — Escolha do plano: cards visuais comparativos + seletor mensal/anual
+
+**Verificação de E-mail**
+- Ícone de envelope
+- Texto: "Verifique seu e-mail para continuar"
+- Botão: "Reenviar e-mail"
+
+**Wizard de Configuração Inicial (após 1º login)**
+- Stepper com 4 passos opcionais: Criar categorias → Adicionar motivos → Criar setores → Convidar usuários
+- Botão "Pular" em cada etapa
+- Botão "Concluir configuração" no último passo
+
+**Login**
+- Campos: E-mail + Senha
+- Checkbox: "Lembrar de mim"
+- Links: "Esqueci minha senha" | "Criar conta"
+- Botão: "Entrar"
+
+---
+
+### Dashboard Principal
+
+**Componentes obrigatórios:**
+- Seletor de período no topo direito: Hoje | Esta semana | Este mês | Personalizado
+- 4 cards de KPI em linha:
+  - Total de perdas (quantidade)
+  - Valor total perdido (R$)
+  - Categoria mais afetada
+  - Variação vs período anterior (seta verde/vermelha)
+- Gráfico de linha: "Perdas ao longo do tempo"
+- Gráfico de barras ou pizza: "Perdas por categoria"
+- Tabela "Últimas Perdas": foto miniatura | categoria | motivo | valor | operador | data (10 linhas)
+- Widget "Metas": barra de progresso por meta (% atingido), cor verde/amarelo/vermelho conforme progresso
+- Cards de Alerta: quando meta ultrapassada ou tendência negativa (destaque visual)
+- FAB "Nova Perda" (canto inferior direito)
+
+---
+
+### Módulo de Perdas
+
+**Lista de Perdas**
+- Tabela com colunas: foto (miniatura), categoria, motivo, setor, quantidade, valor, operador, data
+- Paginação no rodapé
+- Botão "Nova Perda" no header da página
+- Botão "Filtros" que abre painel lateral
+- Busca por texto
+
+**Filtros Avançados (painel lateral / drawer)**
+- Date range picker: período
+- Multi-select: categoria, motivo, setor, operador
+- Range slider: valor mínimo e máximo
+- Botões: "Aplicar filtros" e "Limpar"
+
+**Formulário Nova Perda**
+- Layout em dois painéis: formulário (esquerda) + card de resumo/preview (direita)
+- Área de upload de foto: drag & drop com preview
+- Campos: categoria, motivo, setor, quantidade, unidade, valor unitário, data/hora, observações
+- Card de resumo atualiza em tempo real (valor estimado calculado)
+- Botão: "Salvar Registro"
+
+**Detalhe da Perda (drawer lateral)**
+- Foto em destaque no topo
+- Todos os campos em formato label/valor
+- Histórico de edições
+- Botões: "Editar" e "Excluir"
+
+**Modal de Confirmação de Exclusão**
+- Ícone de alerta
+- Texto: "Tem certeza? Esta ação é irreversível."
+- Botões: "Cancelar" e "Excluir" (vermelho)
+
+---
+
+### Módulo de Relatórios
+
+**Menu de Relatórios**
+- Grid de cards por tipo: Período | Categoria | Motivo | Setor | Operador | Tendências | Metas
+- Destaque para o relatório mais acessado
+- Cada card: ícone + nome + breve descrição
+
+**Seleção de Parâmetros**
+- Tipo de relatório (já selecionado ao vir do card)
+- Date range picker
+- Filtros adicionais: categoria, setor (multi-select)
+- Botão: "Gerar relatório"
+
+**Visualização do Relatório**
+- Header com nome do relatório e período
+- KPIs destacados no topo
+- Gráficos interativos
+- Tabela de dados detalhada
+- Botões: "Imprimir" e "Exportar"
+
+**Modal de Exportação**
+- Opções: PDF | Excel
+- Checkbox: "Incluir gráficos" (para PDF)
+- Botão: "Baixar"
+
+---
+
+### Configurações do Sistema
+
+**Categorias de Produto**
+- Lista com: cor, ícone, nome e status (ativa/inativa)
+- Drag & drop para reordenar
+- Botão: "Nova Categoria"
+- Formulário: nome + seletor de ícone (grid) + seletor de cor + toggle ativo/inativo
+
+**Motivos de Perda**
+- Lista com: nome, descrição, categoria vinculada e status
+- CRUD completo
+- Opção de vincular a categoria específica
+
+**Setores e Áreas**
+- Lista com: nome e usuários associados
+- CRUD completo
+- Drawer de edição com multi-select de usuários do setor
+
+**Metas de Perda**
+- Lista de metas ativas com barra de progresso (mês atual)
+- Tipos: por categoria / por setor / geral / semanal / mensal
+- Formulário: tipo, valor máximo (R$ ou qtd), período
+- Configuração de alertas: notificar em 50%, 80%, 100%
+
+**Dados da Empresa**
+- Razão social, nome fantasia, CNPJ
+- Endereço completo
+- Upload de logo
+- Segmento de atuação
+- Fuso horário
+- Unidade padrão de medida
+
+---
+
+### Gestão de Usuários
+
+**Lista de Usuários**
+- Tabela: avatar | nome | e-mail | perfil | setor | último acesso | status
+- Filtros: perfil, setor, status
+- Botão "Convidar Usuário"
+- Ações por linha: editar, desativar, resetar senha, remover
+
+**Formulário de Convite (modal)**
+- Campo: nome
+- Campo: e-mail
+- Select: perfil (operador / gerente / admin)
+- Multi-select: setor(es)
+- Botão: "Enviar convite"
+
+**Tabela de Permissões (tela de referência)**
+- Tabela comparativa 3 colunas: Operador | Gerente | Admin
+- Linhas: todas as funcionalidades do sistema
+- Ícones ✅ e ❌ em cada célula
+
+---
+
+### Assinatura e Planos
+
+**Meu Plano**
+- Card do plano atual com badge colorido
+- Informações: valor, data de renovação, próxima cobrança
+- Botão: "Fazer upgrade"
+
+**Comparativo de Planos**
+- 2 cards lado a lado: Plano Web vs Plano Web+App
+- Lista de features com ícones de check
+- Preço mensal/anual com seletor
+- Botão de ação em cada card
+
+**Histórico de Faturas**
+- Tabela: data | descrição | valor | status (pago/pendente) | ação (baixar boleto/NF)
+
+**Cancelamento (fluxo de retenção)**
+- Passo 1: motivos do cancelamento (radio buttons)
+- Passo 2: oferta de desconto ou pausa
+- Passo 3: confirmação final com aviso de consequências
+
+---
+
+### Painel Super Admin ABM (URL separada)
+
+**Dashboard Global**
+- 4 KPIs: empresas ativas | MRR | churn do mês | novas empresas
+- Gráfico de linha: crescimento de empresas por mês
+- Gráfico de pizza: distribuição de planos (Web vs Web+App)
+- Tabela: atividade recente das empresas
+- Cards de alerta: inadimplências e trials expirados
+- Barra de busca global por empresa
+
+**Lista de Empresas**
+- Tabela: logo | nome | plano | status | usuários | último acesso | data de cadastro
+- Filtros: status, plano
+- Ação por linha: ver detalhes, impersonar, suspender
+
+**Detalhe da Empresa**
+- Dados completos da empresa
+- Lista de usuários
+- Histórico de pagamentos
+- Logs de acesso
+- Botão: "Entrar como suporte (impersonar)"
+
+**Banner de Suporte (quando impersonando)**
+- Barra fixa no topo da tela, fundo amarelo/laranja
+- Texto: "Você está visualizando como: [Nome da Empresa]"
+- Botão: "Sair do modo suporte"
+
+---
+
+## ESTADOS ESPECIAIS (obrigatórios em todas as plataformas)
+
+| Estado | Descrição |
+|---|---|
+| **Empty State** | Ilustração + mensagem motivadora + botão de ação primária |
+| **Loading / Skeleton** | Skeletons em tabelas e cards; spinners em botões de ação |
+| **Offline (App)** | Banner persistente + opção de salvar rascunho local |
+| **Sucesso** | Toast verde no canto superior direito |
+| **Erro** | Toast vermelho + mensagem descritiva |
+| **Aviso** | Toast amarelo |
+| **Sessão expirada** | Redirect para login com mensagem explicativa |
+| **Sem permissão (403)** | Página com ícone de cadeado + mensagem clara + quem contatar |
+| **Página não encontrada (404)** | Ilustração + link para o dashboard |
+| **Convite expirado** | Página com explicação + link para solicitar novo convite |
+| **Nenhum resultado** | Mensagem amigável quando filtros não retornam dados |
+
+---
+
+## CHECKLIST DE ENTREGA
+
+- [ ] Splash Screen + Onboarding App (3–4 telas)
+- [ ] Login e Recuperação de Senha (App + Web)
+- [ ] Criar conta via convite (App + Web)
+- [ ] Wizard de configuração inicial (Web)
+- [ ] Dashboard principal com todos os widgets (Web)
+- [ ] Fluxo completo de registro de perda — 9 telas (App)
+- [ ] Formulário de nova perda com upload de foto (Web)
+- [ ] Lista de perdas com filtros avançados (Web)
+- [ ] Detalhe, edição e exclusão de perda (Web)
+- [ ] Histórico pessoal (App)
+- [ ] Módulo de relatórios — 5 tipos (Web)
+- [ ] Exportar relatório em PDF/Excel (Web)
+- [ ] Configurações: Categorias, Motivos, Setores, Metas, Empresa
+- [ ] Gestão de usuários + fluxo de convite
+- [ ] Tabela de permissões por perfil
+- [ ] Notificações (App + Web)
+- [ ] Perfil e configurações do app
+- [ ] Telas de Assinatura: planos, upgrade, faturas, cancelamento
+- [ ] Painel Super Admin (ABM): dashboard global + lista de empresas
+- [ ] Estados especiais: empty state, offline, loading, erro, sem permissão
